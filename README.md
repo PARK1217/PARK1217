@@ -41,6 +41,7 @@
 **AI · LLM**
 
 ![LangChain](https://img.shields.io/badge/LangChain-7C3AED?style=for-the-badge&logo=langchain&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-7C3AED?style=for-the-badge&logo=langgraph&logoColor=white)
 ![RAG](https://img.shields.io/badge/RAG-7C3AED?style=for-the-badge&logoColor=white)
 ![LLM APIs](https://img.shields.io/badge/LLM%20APIs-7C3AED?style=for-the-badge&logo=openai&logoColor=white)
 ![pgvector](https://img.shields.io/badge/pgvector-7C3AED?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -85,41 +86,169 @@
 
 ## Projects
 
+AI가 들어간 서비스는 **안내 에이전트가 요청을 받아 기능 에이전트에게 나눠 맡기는 구조**(LangGraph·LangChain)로 정리했습니다. 돈·주문·알림처럼 되돌리기 어려운 일은 에이전트 도구에서 빼고, 사람이 승인하거나 정해진 코드가 하게 했어요. 요청 한 건마다 어떤 에이전트가 어떤 순서로 일했는지는 각 서비스의 백오피스 실행 기록에서 봅니다.
+
+<sub>구성도 색: 🟩 에이전트(LLM) · ⬜ 정해진 코드 · 🟧 사람</sub>
+
+<br />
+
 ### 🏦 다온뱅크 (Da-On Bank) &nbsp;<sub><sup>라이브 데모 운영 중</sup></sub>
 
-은행에서 흔히 보는 화면을 처음부터 끝까지 만들어 본 풀스택 포트폴리오입니다. 계좌 이체(같은 은행·타행·거액 세 갈래)부터 자동이체 워커, 대출 한도조회→신청→약정→실행→상환, 공동명의·미성년 통장 권한 분리까지 실제 은행 업무 흐름을 그대로 따라갑니다.
+고객 질문에는 근거가 있을 때만 답하고, 돈이 움직이는 일은 에이전트 손에 닿지 않게 한 은행 서비스입니다. 이체(같은 은행·타행·거액)부터 자동이체, 대출 한도조회→신청→약정→실행→상환, 상담 챗봇, 이상거래 탐지, 관리자 콘솔까지 실제 은행 업무 흐름을 따라갑니다.
 
-챗봇과 ML을 데모로 끝내지 않으려 했어요. 대출은 XGBoost가 점수를 매겨 확신이 설 때만 자동 처리하고, 애매한 회색지대(0.30~0.85)는 사람 직원 검토 큐로 넘깁니다. 의심거래는 Kafka로 흘러가 룰 8종 + IsolationForest 이상탐지 + LLM 한국어 설명이 한 파이프라인에서 돌고, 챗봇은 FAQ→키워드→임베딩 3단계로 찾다가 다 애매하면 "모르겠다"고 답해 환각을 막습니다. LLM 호출과 토큰은 Phoenix로 추적하고, 관리자 API는 전부 감사 로그에 남으며 audience 기반 권한 분리로 내부 SOP가 사용자에게 새지 않게 했습니다.
+```mermaid
+flowchart LR
+  Q([고객 질문]) --> G[앞단 가드<br/>권한·범위 확인]:::code
+  G --> R{{안내 에이전트<br/>규칙 먼저}}:::ai
+  R --> A[약관·FAQ 상담 RAG]:::ai
+  R --> P[상품 추천]:::code
+  R --> I[사기·사고 신고]:::code
+  R --> C[되묻기]:::code
+  A & P & I & C --> F[마무리 · 실행 기록]:::code
+  F -.->|비동기| V[답변 평가]:::ai
+  D[FAQ 초안]:::ai --> H[FAQ 승인]:::hu
+  classDef ai fill:#DDEFEA,stroke:#14806E,color:#1B2330
+  classDef code fill:#FFFFFF,stroke:#4F5B6A,stroke-dasharray:4 3,color:#1B2330
+  classDef hu fill:#F6EAD0,stroke:#B47A00,color:#1B2330
+```
 
-`FastAPI` `Next.js 14` `PostgreSQL` `Kafka` `XGBoost` `IsolationForest` `Phoenix`
+| 에이전트가 하는 일 | 사람이 승인하거나 정해진 코드가 하는 일 |
+|---|---|
+| 약관·FAQ 안내, 상품 목록·사고 신고 안내, 이상거래 사유 설명, FAQ 초안, 답변 채점 (도구는 모두 읽기 전용) | 이체·정산·자동이체, 대출 심사(XGBoost, 0.30~0.85는 직원 검토 큐)·실행, 이상거래 규칙과 점수, 계좌 상태 변경, FAQ 승인, 알림 — 에이전트 도구 목록에 없음 |
 
-**[데모 사이트 →](https://daon.chozip.com)**
+| 전환 전후 | 전 | 후 |
+|---|---|---|
+| 테스트 | 25개 중 16개 실패 | **131개 통과** |
+| 검색 적중률 Hit@5 / MRR | 0.880 / 0.783 | 0.880 / 0.783 (그대로) |
+| LLM 없는 경로 평균 응답 | 88.9ms | 95.3ms (그래프 비용 약 +5ms) |
+
+`FastAPI` `Next.js 14` `PostgreSQL(pgvector)` `Kafka` `LangGraph` `LangChain` `XGBoost` `IsolationForest` `Phoenix`
+
+**[데모 사이트 →](https://daon.chozip.com)** &nbsp;·&nbsp; **[저장소 →](https://github.com/PARK1217/bank-portfolio)**
 
 <br />
 
 ### 📈 주식 자동매매 비서 (stock-bot) &nbsp;<sub><sup>집 로컬 서버 24시간 상주 · 실계좌 연동</sup></sub>
 
-"감이 아니라 근거로 투자하자"에서 시작한 반자동 투자 비서입니다. 봇이 미국·한국 시장을 24시간 지켜보며 분석하고 제안하지만, 실제 매매는 사람이 승인해요. 검증 없이 실돈을 맡기지 않는다는 원칙으로, 모의계좌에서 백테스트·워크포워드·24시간 모의운용까지 충분히 거친 전략만 실계좌 자동매매로 넘어갑니다.
+증권사 세 계좌(토스 미국, 한국투자 ISA·연금)를 한 대시보드로 보고, 분석과 설명은 에이전트가 하되 매매 결정은 사람이 하는 반자동 투자 비서입니다. 예측은 7·14·21영업일 뒤 실제 가격으로 스스로 채점하고(8,938건, 방향 46% · 범위 83%), 실계좌 자동매매는 기본으로 잠겨 있습니다.
 
-토스(미국)와 한국투자(ISA·연금) 세 계좌를 어댑터 하나로 묶고, 몬테카를로로 "21일 뒤 상승 확률·기대수익"을 예측한 뒤 만기가 지나면 스스로 적중을 채점합니다. FinBERT와 LLM으로 뉴스 감성을 읽고, 주식 초보도 알아듣게 풀어주는 RAG 챗봇이 보유 종목과 계좌 제약을 근거로 답합니다.
+```mermaid
+flowchart LR
+  Q([질문 · 실계좌 또는 데모]) --> G[앞단 가드<br/>데모 상한·캐시]:::code
+  G --> R{{안내 에이전트<br/>규칙 먼저}}:::ai
+  R --> S[종목 리서치]:::ai
+  R --> P[포트폴리오 분석]:::ai
+  R --> M[시장·거시]:::ai
+  R --> T[용어 풀이]:::ai
+  R --> I[ISA·리밸런싱 안내]:::ai
+  R --> C[되묻기]:::code
+  S & P & M & T & I & C --> F[마무리 · 실행 기록]:::code
+  H[제안 승인]:::hu --> O[주문]:::code
+  classDef ai fill:#DDEFEA,stroke:#14806E,color:#1B2330
+  classDef code fill:#FFFFFF,stroke:#4F5B6A,stroke-dasharray:4 3,color:#1B2330
+  classDef hu fill:#F6EAD0,stroke:#B47A00,color:#1B2330
+```
 
-`Python` `FastAPI` `PostgreSQL` `Redis` `APScheduler` `FinBERT` `Groq/Mistral` `Docker`
+| 에이전트가 하는 일 | 사람이 승인하거나 정해진 코드가 하는 일 |
+|---|---|
+| 종목·포트폴리오·시장 분석, 용어 풀이, ISA 상태와 승인 대기 제안 설명 (모두 읽기만, "승인은 대시보드 버튼에서") | 주문, ISA 승인·취소·킬스위치, 리스크 규칙, 예측 채점, 스케줄러, 알림 — 에이전트 도구 목록에 없음. 데모는 합성 데이터만 쓰고 실계좌·주문 함수에 닿지 않음 |
 
-**[라이브 데모 → stock.chozip.com/demo](https://stock.chozip.com/demo)**
+| 전환 전후 | 전 | 후 |
+|---|---|---|
+| 기대 경로 일치 | 10/15 | **15/15** |
+| 자동 테스트 | 0 | **139** |
+| 데모 응답 시간(LLM 제외) | 약 16ms | 약 63ms (LLM 1~3초 대비 작음) |
+
+`Python` `FastAPI` `PostgreSQL` `Redis` `APScheduler` `LangGraph` `LangChain` `Claude·OpenAI` `FinBERT` `Docker`
+
+**[라이브 데모 → stock.chozip.com/demo](https://stock.chozip.com/demo)** &nbsp;·&nbsp; **[저장소 →](https://github.com/PARK1217/stock-bot)**
 <br /><sub>데모는 합성 데이터만 보여줍니다 — 실계좌·자산과 완전히 격리됩니다. 직접 로그인 비밀번호: `demo`</sub>
+
+<br />
+
+### 🛰️ Interface Hub &nbsp;<sub><sup>라이브 데모 운영 중</sup></sub>
+
+REST·SOAP·MQ·SFTP·Batch 같은 외부 인터페이스를 한 화면에서 등록·실행·감시·재처리하고, 장애 원인은 에이전트가 근거를 모아 가설과 점검 순서로 제안하는 관제 플랫폼입니다. LLM 키가 없어도 표·템플릿·근거 요약으로 답이 이어집니다.
+
+```mermaid
+flowchart LR
+  Q([AI 질문 · 장애 화면 버튼]) --> G[앞단 가드<br/>캐시·실패 재사용]:::code
+  G --> R{{안내 에이전트<br/>키워드 규칙}}:::ai
+  R --> S[통계 분석]:::ai
+  R --> C[설정 점검]:::ai
+  R --> K[장애 사례 검색]:::ai
+  R --> A[장애 원인 분석]:::ai
+  A -->|대상 불명| Q2[되묻기]:::code
+  S & C & K & A & Q2 --> F[마무리 · 실행 기록]:::code
+  D[장애 감지·묶기]:::code --> H[재처리·해결 처리]:::hu
+  classDef ai fill:#DDEFEA,stroke:#14806E,color:#1B2330
+  classDef code fill:#FFFFFF,stroke:#4F5B6A,stroke-dasharray:4 3,color:#1B2330
+  classDef hu fill:#F6EAD0,stroke:#B47A00,color:#1B2330
+```
+
+| 에이전트가 하는 일 | 사람이 승인하거나 정해진 코드가 하는 일 |
+|---|---|
+| 운영 통계·설정 설명, 과거 장애 사례 요약, 원인 가설과 점검 순서 제안 (읽기 전용 세션) | 인터페이스 실행·재처리, 장애 해결 처리, 음소거, 시크릿 조회, 알림 — 에이전트 도구 목록에 없음. 장애 감지·SLA·이상 탐지는 정해진 코드 |
+
+| 전환 전후 | 전 | 후 |
+|---|---|---|
+| 정답 / 경로 적중 | 14/14 | 14/14 · 경로 **16/16** |
+| 테스트 | 3 | **44** |
+| 평균 응답 시간 | 47ms | 65ms (그래프·실행 기록 저장 +18ms) |
+
+`FastAPI` `Vue 3` `PostgreSQL` `Redis` `WebSocket` `LangGraph` `LangChain` `scikit-learn` `GitHub Actions`
+
+**[라이브 →](https://interface-hub.chozip.com/)** &nbsp;·&nbsp; **[저장소 →](https://github.com/PARK1217/interface-hub)**
+
+<br />
+
+### 🧭 Latent · AI 흐름 브리핑 &nbsp;<sub><sup>운영 중 · 에이전트 10개</sup></sub>
+
+AI 소식과 논문을 번역해 모아 두는 데서 그치지 않고, "그래서 나는 무엇을 하면 되나"를 일·이직·창업·공부 용도별로 알려 주는 브리핑 서비스입니다. 흐름 숫자·예측·원문 점검은 AI 없이 코드가 하고(0원), 에이전트는 그 숫자를 근거로 씁니다.
+
+```mermaid
+flowchart LR
+  Q([질문]) --> R{{안내 에이전트<br/>규칙 먼저}}:::ai --> QA[질의응답<br/>찾기→고르기→답+출처]:::ai
+  S([매일·매주 일정]) --> C[논문 수집]:::ai --> T[번역]:::ai --> A[주제 흐름 분석]:::ai --> W[보고서 작성]:::ai --> H[승인 뒤 메일]:::hu
+  S --> X[흐름 조사 · 용도별 브리핑 · 추천 질문 · 검증]:::ai
+  classDef ai fill:#DDEFEA,stroke:#14806E,color:#1B2330
+  classDef hu fill:#F6EAD0,stroke:#B47A00,color:#1B2330
+```
+
+- 에이전트: 고르기·요약·번역·흐름 분석·보고서·브리핑·출처를 단 답변·표본 AI 채점
+- 사람·코드: 흐름 숫자와 예측, 링크·날짜·출처 기계 점검, 아침 요약 보고서는 사람이 승인한 뒤에만 메일 발송
+- 수치: 흐름 질문 응답 **104초 → 13.8초** · 질문 안내 **9/10**(8개는 AI 호출 없이) · 품질 점수 수집 100 · 번역 98 · 질의응답 95 · 브리핑 94 · 브리핑 한 편 약 164원
+
+`Python` `FastAPI` `LangGraph` `PostgreSQL` `Redis` `FAISS·BM25` `XGBoost` `OpenAI`
+
+**[서비스 → latent.chozip.com](https://latent.chozip.com)** &nbsp;·&nbsp; <sub>저장소 비공개</sub>
 
 <br />
 
 ### 🐱 고양이 수유 리포트 &nbsp;<sub><sup>집 로컬 서버 · 가족이 사용 중</sup></sub>
 
-길에서 업어온 젖먹이 고양이를, 수유 한 번 안 해본 초보 집사가 잘 키울 수 있을까 — 그 막막함에서 시작한 앱입니다. 전문 지식이 없어도 AI 안내를 받아 때맞춰 먹이고 위험 신호를 놓치지 않도록 돕고 싶었고, 지금은 집 서버에 올려 가족이 매일 쓰고 있습니다.
+수유를 처음 해 보는 집사가 젖먹이 고양이의 위험 신호를 놓치지 않도록, 계산과 알림은 코드가 하고 AI는 이유와 돌봄 안내만 하는 가족용 앱입니다.
 
-수유량과 다음 수유·약 시각을 자동으로 계산하고, 대시보드 신호등으로 지금 상태를 한눈에 보여줍니다. 멀티 LLM(Groq·Mistral·HuggingFace 폴백)과 RAG로 주수별 성장 가이드를 출처와 함께 안내하고, Web Push는 위험 시각이 가까워질수록 더 자주 알립니다. 함께 돌보는 가족은 1회용 초대키로 연결되며, 전체 서비스는 Docker·Caddy·Cloudflare Tunnel 위에서 Jenkins로 자동 배포됩니다.
+```mermaid
+flowchart LR
+  Q([AI 요청]) --> G[앞단 가드<br/>로그인·멤버 확인]:::code --> K[시맨틱 캐시<br/>챗봇만]:::code --> R{{안내 에이전트}}:::ai
+  R --> A1[기록 요약]:::ai
+  R --> A2[돌봄 가이드 상담]:::ai
+  R --> A3[사진 관찰]:::ai
+  R --> A4[이상 신호 설명]:::ai
+  A1 & A2 & A3 & A4 --> F[마무리 · 실행 기록]:::code
+  classDef ai fill:#DDEFEA,stroke:#14806E,color:#1B2330
+  classDef code fill:#FFFFFF,stroke:#4F5B6A,stroke-dasharray:4 3,color:#1B2330
+```
 
-`React` `TypeScript` `Express` `PostgreSQL` `pgvector` `Web Push` `Docker` `Jenkins`
+- 에이전트: 오늘 기록 요약, 출처를 단 돌봄 답변, 사진 관찰(진단 안 함), 이상 신호의 이유 설명
+- 정해진 코드: 급여량·성장 계산, 공복 위험·배변·소변 판정, 기록 저장, 수유 알림 발송(Web Push)
+- 수치: 테스트 **52 → 90** · 옛 AI 키 없이 호출하면 전환 전 전부 503 → 정상 동작 · 구조 비용 18~65ms(LLM 2~7초의 1~3%)
 
-**[라이브 데모 → cat.chozip.com/demo](https://cat.chozip.com/demo)**
-<br /><sub>데모는 합성 데이터의 '데모냥이'만 보여줍니다 — 실제 사용자·아이 정보와 격리되고 나가면 초기화됩니다. 직접 로그인: `demo@chobihome.site` / `demo`</sub>
+`React` `TypeScript` `Express` `PostgreSQL(pgvector)` `LangGraph` `LangChain` `OpenAI·Claude` `Web Push` `Jenkins`
+
+**[라이브 데모 → cat.chozip.com/demo](https://cat.chozip.com/demo)** &nbsp;·&nbsp; <sub>저장소 비공개</sub>
+<br /><sub>데모는 합성 데이터의 '데모냥이'만 보여줍니다 — 실제 사용자·아이 정보와 격리되고 나가면 초기화됩니다.</sub>
 
 <br />
 
@@ -127,30 +256,34 @@
 <tr>
 <td width="50%" valign="top">
 
-### 🛰️ Interface Hub
+### 🏠 빌라 경매 모의입찰
 
-REST·SOAP·MQ·SFTP·Batch 같은 외부 인터페이스를 한 화면에서 등록·감시·분석하는 관제 플랫폼입니다. 설계부터 배포까지 혼자 했어요. WebSocket으로 장애를 실시간으로 알리고, 자연어로 원인을 추적하는 AI 분석을 붙였습니다.
+수도권 법원 16곳의 빌라·아파트 경매 물건을 매일 모아 수익을 계산하고, 돈을 걸지 않고 모의입찰로 판단을 연습하는 개인용 웹앱입니다.
 
-`Vue 3` `TypeScript` `Vuetify` `WebSocket`
+에이전트 구조가 아닙니다. AI(OpenAI)는 권리 한 줄 요약·초보 해설·도우미 답·분석 해설을 쓸 때 **한 번씩만** 부르고, 수집·수익·세금 계산·안정성 판정은 코드가, 입찰 판단은 사람이 합니다. 자동 테스트 96개 통과.
 
-**[라이브 →](https://interface-hub.chozip.com/)**
+`FastAPI` `PostgreSQL` `JavaScript` `OpenAI` `Jenkins`
+
+**[서비스 →](https://auction.chozip.com)** · <sub>저장소 비공개 · 로그인 전에는 계산기만</sub>
 
 </td>
 <td width="50%" valign="top">
 
-### 📚 RAG Study Platform
+### 🧑‍🍳 에이전트 레시피
 
-업로드한 문서로 학습 챗봇을 만들고, AI가 문제를 내주는 학습 플랫폼입니다. LLM 7종을 런타임에 바꿔가며 비용·속도·품질을 비교하고, Prometheus·Grafana로 호출·토큰을 실시간으로 들여다봅니다.
+여러 에이전트가 함께 일하는 서비스를 Claude Code에 맡길 때 쓰는 프롬프트를, 8단계로 골라 가며 만드는 빌더입니다.
 
-`Vue 3` `FastAPI` `LangChain` `FAISS` `Grafana`
+AI 도우미 5가지(메모 가져오기·설명 다듬기·구성 추천·기술 추천·프롬프트 점검)는 **제안만** 하고, 「적용」은 사람이 누릅니다. 기준 프롬프트와 177/177줄 일치, 선택 조합 576개 검사를 통과해야 배포됩니다.
 
-**[저장소 →](https://github.com/PARK1217/rag-study-platform)**
+`FastAPI` `PostgreSQL` `JavaScript` `OpenAI` `Jenkins`
+
+**[서비스 →](https://prompt.chozip.com)** · <sub>저장소 비공개 · 가입 후 사용</sub>
 
 </td>
 </tr>
 </table>
 
-<sub>그 외 · 🧰 **Python Multi-Tool** — 파이썬 문법을 실무형 웹 도구로 옮겨 본 연습 프로젝트 (비밀번호 검사기·통계 대시보드) · `Python` `Streamlit` · **[저장소 →](https://github.com/PARK1217/mini_project)**</sub>
+<sub>그 외 · 📚 **RAG Study Platform** — 업로드한 문서로 학습 챗봇을 만들고 AI가 문제를 내주는 학습 플랫폼, LLM 7종을 바꿔 가며 비용·속도·품질 비교 · `Vue 3` `FastAPI` `LangChain` `FAISS` `Grafana` · **[저장소 →](https://github.com/PARK1217/rag-study-platform)** &nbsp;·&nbsp; 🧰 **Python Multi-Tool** — 파이썬 문법을 실무형 웹 도구로 옮겨 본 연습 프로젝트 (비밀번호 검사기·통계 대시보드) · `Python` `Streamlit` · **[저장소 →](https://github.com/PARK1217/mini_project)**</sub>
 
 <br />
 
