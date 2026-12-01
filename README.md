@@ -236,6 +236,34 @@ flowchart LR
 
 <br />
 
+### 💸 budgetBook · AI 가계 코치 &nbsp;<sub><sup>운영 중 · 공개 데모</sup></sub>
+
+뱅크샐러드 내보내기 파일 하나를 올리면 지출 흐름을 읽어 새는 돈을 지키고 늘어난 소비를 아끼며 자산을 늘리는 방법을 숫자로 코칭하는 개인 재무 웹앱입니다. LLM은 도구를 고르고 문장만 쓰며 금액 계산은 모두 도구가 맡습니다. 숫자 검증 노드가 답 속 금액을 도구 결과와 대조합니다.
+
+```mermaid
+flowchart LR
+  Q([질문 · 코치 탭]) --> A{{코치 에이전트<br/>도구 고르기}}:::ai
+  A -->|최대 4번| T[도구 11종<br/>지출 집계·거래 검색·대출 계산·금리]:::code
+  T --> A
+  A --> V[숫자 검증<br/>도구 결과와 대조]:::code
+  V -->|없는 숫자면 1번 다시| A
+  V --> R([답 · 2~5문장])
+  C[확인 카드<br/>상환 방식·금리 유형]:::hu --> K[계산에 반영]:::code
+  classDef ai fill:#DDEFEA,stroke:#14806E,color:#1B2330
+  classDef code fill:#FFFFFF,stroke:#4F5B6A,stroke-dasharray:4 3,color:#1B2330
+  classDef hu fill:#F6EAD0,stroke:#B47A00,color:#1B2330
+```
+
+- 에이전트: 질문에 맞는 도구 고르기, 도구가 낸 숫자로 2~5문장짜리 답 쓰기, AI 연간 진단 리포트 서술
+- 사람·코드: 지출 분류와 소비·자산 형성 구분, 대출 원리금 분리, 상환과 갈아타기 계산은 코드가 하며 데이터만으로는 알 수 없는 조건(상환 방식, 금리 유형, 출생연월)은 사람이 확인 카드로 답함. 가계 격리와 인증, 업로드 원본 즉시 삭제도 코드가 지킴
+
+`Python` `FastAPI` `Next.js` `PostgreSQL(pgvector)` `LangGraph` `LiteLLM` `Claude·OpenAI` `Docker`
+
+**[라이브 데모 → budget.chozip.com/demo](https://budget.chozip.com/demo)** &nbsp;·&nbsp; <sub>저장소 비공개</sub>
+<br /><sub>가입 없이 가상 인물 '김데모'의 12개월치 합성 데이터로 둘러볼 수 있고 매일 새벽 4시에 처음 상태로 돌아갑니다.</sub>
+
+<br />
+
 ### 🐱 고양이 수유 리포트 &nbsp;<sub><sup>집 로컬 서버 · 가족이 사용 중</sup></sub>
 
 수유를 처음 해 보는 집사가 젖먹이 고양이의 위험 신호를 놓치지 않도록 만든 가족용 앱입니다. 계산과 알림은 코드에 맡기고 AI는 이유와 돌봄 안내만 합니다.
