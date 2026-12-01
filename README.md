@@ -4,7 +4,7 @@
 
 **AI Engineer · Backend Developer**
 
-데모로 끝내지 않고, 배포해서 실제로 쓰이는 걸 만듭니다.
+필요한 것부터 직접 만들어 쓰고 운영하며 부딪힌 문제를 고쳐 왔습니다.
 
 <a href="mailto:fasosan@gmail.com">
   <img src="https://img.shields.io/badge/Email-fasosan@gmail.com-EA4335?style=flat-square&amp;logo=gmail&amp;logoColor=white" />
