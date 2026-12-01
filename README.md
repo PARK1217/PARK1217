@@ -77,7 +77,6 @@
 ![Kafka](https://img.shields.io/badge/Kafka-475569?style=for-the-badge&logo=apachekafka&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-475569?style=for-the-badge&logo=amazonwebservices&logoColor=white)
 ![Azure](https://img.shields.io/badge/Azure-475569?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-475569?style=for-the-badge&logo=grafana&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-475569?style=for-the-badge&logo=linux&logoColor=white)
 
 </div>
@@ -327,8 +326,6 @@ AI 도우미 5가지(메모 가져오기·설명 다듬기·구성 추천·기�
 </td>
 </tr>
 </table>
-
-<sub>그 외 · 📚 **RAG Study Platform** — 업로드한 문서로 학습 챗봇을 만들고 AI가 문제를 내주는 학습 플랫폼, LLM 7종을 바꿔 가며 비용·속도·품질 비교 · `Vue 3` `FastAPI` `LangChain` `FAISS` `Grafana` · **[저장소 →](https://github.com/PARK1217/rag-study-platform)** &nbsp;·&nbsp; 🧰 **Python Multi-Tool** — 파이썬 문법을 실무형 웹 도구로 옮겨 본 연습 프로젝트 (비밀번호 검사기·통계 대시보드) · `Python` `Streamlit` · **[저장소 →](https://github.com/PARK1217/mini_project)**</sub>
 
 <br />
 
