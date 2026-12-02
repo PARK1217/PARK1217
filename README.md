@@ -206,7 +206,7 @@ flowchart LR
 
 <br />
 
-### 🧭 Latent · AI 흐름 브리핑 &nbsp;<sub><sup>운영 중 · 에이전트 10개</sup></sub>
+### 🧭 Latent · AI 흐름 브리핑 &nbsp;<sub><sup>운영 중 · 에이전트 10개 · 공개 데모</sup></sub>
 
 AI 소식과 논문을 번역해 모아 두고 "그래서 나는 무엇을 하면 되나"를 일·이직·창업·공부 용도별로 알려 주는 브리핑 서비스입니다. 흐름 숫자·예측·원문 점검은 AI 없이 코드에 맡기고(0원), 에이전트는 그 숫자를 근거로 씁니다.
 
@@ -232,7 +232,8 @@ flowchart LR
 
 `Python` `FastAPI` `LangGraph` `PostgreSQL` `Redis` `FAISS·BM25` `XGBoost` `OpenAI`
 
-**[서비스 → latent.chozip.com](https://latent.chozip.com)** &nbsp;·&nbsp; <sub>저장소 비공개</sub>
+**[라이브 데모 → latent.chozip.com/demo](https://latent.chozip.com/demo)** &nbsp;·&nbsp; **[서비스 →](https://latent.chozip.com)** &nbsp;·&nbsp; <sub>저장소 비공개</sub>
+<br /><sub>가입 없이 데모 회원으로 회원 기능을 써 볼 수 있습니다. 질문 기록이 예시로 5개 들어 있고 질문은 하루 5번까지입니다. 매일 새벽 4시 40분에 처음 상태로 돌아갑니다.</sub>
 
 <br />
 
@@ -308,7 +309,8 @@ flowchart LR
 
 `FastAPI` `PostgreSQL` `JavaScript` `OpenAI` `Jenkins`
 
-**[서비스 →](https://auction.chozip.com)** · <sub>저장소 비공개 · 로그인 전에는 계산기만</sub>
+**[라이브 데모 →](https://auction.chozip.com/demo)** · **[서비스 →](https://auction.chozip.com)** · <sub>저장소 비공개</sub>
+<br /><sub>단추 하나로 데모 계정에 들어가면 물건 목록부터 보입니다. 데모에서 저장한 기록과 관심 물건은 하루가 지나면 지워집니다.</sub>
 
 </td>
 <td width="50%" valign="top">
@@ -321,7 +323,8 @@ AI 도우미 5가지(메모 가져오기·설명 다듬기·구성 추천·기�
 
 `FastAPI` `PostgreSQL` `JavaScript` `OpenAI` `Jenkins`
 
-**[서비스 →](https://prompt.chozip.com)** · <sub>저장소 비공개 · 가입 후 사용</sub>
+**[라이브 데모 →](https://prompt.chozip.com/demo)** · **[서비스 →](https://prompt.chozip.com)** · <sub>저장소 비공개</sub>
+<br /><sub>방문자마다 가입이나 동의 없이 임시 계정이 생기고 24시간 뒤 지워집니다. 예시 케이스 3개가 들어 있고 그중 하나에 기준으로 삼은 177줄 프롬프트가 담겨 있습니다.</sub>
 
 </td>
 </tr>
