@@ -47,7 +47,7 @@ AI가 들어간 서비스 중 다섯 곳은 **안내 에이전트가 요청을 �
 | 서비스 | 대표 결과 · 바로가기 |
 |:--|:--|
 | 🏦 **다온뱅크**<br />이체·대출·상담 챗봇을 갖춘 은행 서비스 | 관리자 챗봇 서버 오류 **11건 → 0건**<br />[데모](https://daon.chozip.com) · [코드](https://github.com/PARK1217/bank-portfolio) |
-| 📈 **stock-bot**<br />증권사 세 계좌 통합 조회와 매매 직접 승인 | 맞는 담당 에이전트로 보낸 질문 **10개 → 15개**(15개 중)<br />[데모](https://stock.chozip.com/demo) · [코드](https://github.com/PARK1217/stock-bot) |
+| 📈 **stock-bot**<br />증권사 세 계좌 통합 조회와 매매 직접 승인 | 맞는 담당 에이전트로 보낸 질문 **10개 → 15개**(15개 중)<br />[데모](https://stock.chozip.com/demo) |
 | 🛰️ **Interface Hub**<br />외부 인터페이스 관제와 장애 원인 분석 | 운영 AI 분석(최근 7일) **LLM 답 0건 → 정상 답**<br />[데모](https://interface-hub.chozip.com/) · [코드](https://github.com/PARK1217/interface-hub) |
 | 🧭 **Latent**<br />AI 소식을 일과 공부에 맞춰 정리하는 브리핑 | 흐름 질문 답 시간 **104초 → 13.8초**<br />[데모](https://latent.chozip.com/demo) · [서비스](https://latent.chozip.com) |
 | 💸 **budgetBook**<br />지출을 분석해 아낄 곳을 알려주는 가계 코치 | 금액은 모두 도구가 계산하고 답 속 금액을 검증 노드가 대조<br />[데모](https://budget.chozip.com/demo) |
@@ -100,7 +100,7 @@ flowchart LR
 <sub>집 로컬 서버 24시간 상주 · 실계좌 연동</sub><br />
 증권사 세 계좌(토스 미국, 한국투자 ISA·연금)를 한 대시보드로 보고, 분석과 설명은 에이전트가 하되 매매 결정은 사람이 하는 반자동 투자 비서입니다. 예측은 7·14·21영업일 뒤 실제 가격으로 스스로 채점하고(8,938건, 방향 46% · 범위 83%), 실계좌 자동매매는 기본으로 잠겨 있습니다.
 
-**[라이브 데모 → stock.chozip.com/demo](https://stock.chozip.com/demo)** &nbsp;·&nbsp; **[저장소 →](https://github.com/PARK1217/stock-bot)**<br />
+**[라이브 데모 → stock.chozip.com/demo](https://stock.chozip.com/demo)** &nbsp;·&nbsp; 저장소 비공개<br />
 데모는 합성 데이터만 보여줍니다 — 실계좌·자산과 완전히 격리됩니다. 직접 로그인 비밀번호: `demo`
 
 `Python` `FastAPI` `PostgreSQL` `Redis` `APScheduler` `LangGraph` `LangChain` `Claude·OpenAI` `FinBERT` `Docker`
