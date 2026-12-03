@@ -1,17 +1,20 @@
 <div align="center">
 
-# Susan
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/header-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img alt="Susan, AI Engineer, Backend Developer. 필요한 것부터 직접 만들어 쓰고 운영하며 부딪힌 문제를 고쳐 왔습니다. 지금 운영 중인 서비스: 다온뱅크, stock-bot, Interface Hub, Latent, budgetBook, 고양이 수유 리포트, 빌라 경매 모의입찰, 에이전트 레시피" src="assets/header-light.svg" width="100%">
+</picture>
 
-**AI Engineer · Backend Developer**
-
-필요한 것부터 직접 만들어 쓰고 운영하며 부딪힌 문제를 고쳐 왔습니다.
-
-<a href="mailto:fasosan@gmail.com">
-  <img src="https://img.shields.io/badge/Email-fasosan@gmail.com-24292F?style=flat-square&amp;logo=gmail&amp;logoColor=white" />
-</a>
-<a href="https://github.com/PARK1217">
-  <img src="https://img.shields.io/badge/GitHub-PARK1217-181717?style=flat-square&amp;logo=github&amp;logoColor=white" />
-</a>
+<a href="https://park1217.github.io"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg">
+  <img alt="포트폴리오 사이트" src="assets/btn-portfolio-light.svg" height="36">
+</picture></a>
+<a href="mailto:fasosan@gmail.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg">
+  <img alt="이메일 fasosan@gmail.com" src="assets/btn-email-light.svg" height="36">
+</picture></a>
 
 </div>
 
