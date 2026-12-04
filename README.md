@@ -4,7 +4,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/header-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Susan, AI Engineer, Backend Developer. 필요한 것부터 직접 만들어 쓰고 운영하며 부딪힌 문제를 고쳐 왔습니다. 지금 운영 중인 서비스: 다온뱅크, stock-bot, Interface Hub, Latent, budgetBook, 고양이 수유 리포트, 빌라 경매 모의입찰, 에이전트 레시피" src="assets/header-light.svg" width="100%">
+  <img alt="Susan, AI Engineer, Backend Developer. 필요한 것부터 직접 만들어 쓰고 운영하며 부딪힌 문제를 고쳐 왔습니다. 지금 운영 중인 서비스: 다온뱅크, stock-bot, Interface Hub, Latent, budgetBook, 고양이 수유 리포트, 빌라 경매 모의입찰, 에이전트 레시피, 냉장고 재료 레시피 도우미" src="assets/header-light.svg" width="100%">
 </picture>
 
 <a href="https://park1217.github.io"><picture>
@@ -24,7 +24,7 @@
 
 3년 넘게 금융·헬스케어 도메인에서 백엔드를 만들었습니다. 대출 한 건의 등록부터 해제까지, 외부기관 API 연동, AWS에서 Azure로 서버 이전처럼 정확성이 중요한 업무를 주로 맡았어요.
 
-요즘은 그 위에 AI를 얹고 있습니다. RAG·LLM·에이전트를 쓴 서비스 여덟 개를 직접 만들어 배포하고 운영하고 있습니다.
+요즘은 그 위에 AI를 얹고 있습니다. RAG·LLM·에이전트를 쓴 서비스 아홉 개를 직접 만들어 배포하고 운영하고 있습니다.
 
 가장 좋아하는 건 새로운 걸 도전하고, 연구하고, 직접 만들어가는 거예요.
 
@@ -45,7 +45,7 @@
 
 ## Projects
 
-AI가 들어간 서비스 중 다섯 곳은 **안내 에이전트가 요청을 받아 기능 에이전트에게 나눠 맡기는 구조**(LangGraph·LangChain)이고, budgetBook은 코치 에이전트 하나가 도구를 고르며, 빌라 경매·에이전트 레시피는 에이전트 없이 AI를 한 번씩만 부릅니다. 돈·주문·알림처럼 되돌리기 어려운 일은 에이전트 도구에서 빼고 사람이 승인하거나 정해진 코드가 하게 했어요. 요청 한 건마다 어떤 에이전트가 어떤 순서로 일했는지는 각 서비스의 백오피스 실행 기록에서 봅니다.
+AI가 들어간 서비스 중 여섯 곳은 **안내 에이전트가 요청을 받아 기능 에이전트에게 나눠 맡기는 구조**(LangGraph·LangChain)이고, budgetBook은 코치 에이전트 하나가 도구를 고르며, 빌라 경매·에이전트 레시피는 에이전트 없이 AI를 한 번씩만 부릅니다. 돈·주문·알림처럼 되돌리기 어려운 일은 에이전트 도구에서 빼고 사람이 승인하거나 정해진 코드가 하게 했어요. 요청 한 건마다 어떤 에이전트가 어떤 순서로 일했는지는 각 서비스의 백오피스 실행 기록에서 봅니다.
 
 | 서비스 | 대표 결과 · 바로가기 |
 |:--|:--|
@@ -57,6 +57,7 @@ AI가 들어간 서비스 중 다섯 곳은 **안내 에이전트가 요청을 �
 | 🐱 **고양이 수유 리포트**<br />수유·체중 기록과 위험 신호 알림 | 자동 테스트 **52개 → 90개**<br />[데모](https://cat.chozip.com/demo) |
 | 🏠 **빌라 경매 모의입찰**<br />경매 물건을 모아 수익을 계산하고 모의입찰 기록 | 수도권 법원 16곳 물건을 매일 모아 계산<br />[데모](https://auction.chozip.com/demo) · [서비스](https://auction.chozip.com) |
 | 🧑‍🍳 **에이전트 레시피**<br />에이전트 서비스를 만들 프롬프트 빌더 | 기준 프롬프트와 **177줄 중 177줄** 일치<br />[데모](https://prompt.chozip.com/demo) · [서비스](https://prompt.chozip.com) |
+| 🍳 **냉장고 재료 레시피 도우미**<br />남은 재료로 쉬운 한 끼 레시피 추천 | 같은 요리 레시피 다시 열기 **31초 → 0.1초**<br />[서비스](https://easycook.chozip.com) |
 
 <sub>구성도 색: 🟩 에이전트(LLM) · ⬜ 정해진 코드 · 🟧 사람</sub>
 
@@ -296,6 +297,17 @@ AI 도우미 5가지(메모 가져오기·설명 다듬기·구성 추천·기�
 </td>
 </tr>
 </table>
+
+### 🍳 냉장고 재료 레시피 도우미
+
+집에 남은 재료로 한 끼를 해 먹고 싶은 1인 가구와 요리 초보를 위한 웹앱입니다. 재료를 적거나 냉장고 사진을 올리면 따라 하기 쉬운 요리를 골라 출처를 붙인 레시피로 보여 줍니다.
+
+**[서비스 →](https://easycook.chozip.com)** · 저장소 비공개<br />
+로그인 없이 쓸 수 있고, 냉장고 기록은 브라우저마다 따로 저장됩니다.
+
+`FastAPI` `LangGraph` `PostgreSQL(pgvector)` `JavaScript` `OpenAI` `Claude` `Jenkins`
+
+AI 에이전트 넷(안내·요리 고르기·레시피 풀이·검토)이 모아 둔 자료에서만 근거를 찾아 출처를 붙이고, 근거가 없으면 찾지 못했다고 답합니다. 사진 인식은 싼 모델로 한 번만 보고 헷갈리는 재료는 사람에게 묻습니다. 사람이 고친 재료 이름은 그 집에는 바로 반영하고, 다른 집 두 곳 이상이 똑같이 고쳤을 때만 모두에게 반영합니다. 검토를 통과한 레시피는 창고에 쌓아 둡니다. 같은 요리를 다시 열면 AI를 부르지 않고 **31초 → 0.1초**에 보여 줍니다.
 
 <br />
 

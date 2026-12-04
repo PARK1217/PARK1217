@@ -18,6 +18,7 @@ SERVICES = [
     ("고양이 수유 리포트", "cat.chozip.com"),
     ("빌라 경매 모의입찰", "auction.chozip.com"),
     ("에이전트 레시피", "prompt.chozip.com"),
+    ("냉장고 재료 레시피 도우미", "easycook.chozip.com"),
 ]
 TH = {
     "light": dict(bg="#ffffff", line="#d0d7de", panel="#f6f8fa", text="#1f2328", sub="#59636e", div="#eaeef2", on="#1a7f37", halo="#dafbe1"),
